@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "workflow": {
+      "type": "stdio",
+      "command": "gembridge-companion",
+      "args": []
+    }
+  }
+}
