@@ -1,0 +1,4 @@
+# Merge into Hermes config.yaml (snippet, not a full config)
+mcp_servers:
+  gembridge:
+    url: https://YOUR-GEMBRIDGE-HOST/mcp
