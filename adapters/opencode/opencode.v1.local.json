@@ -1,0 +1,12 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "workflow": {
+      "type": "local",
+      "command": [
+        "gembridge-companion"
+      ],
+      "enabled": true
+    }
+  }
+}
