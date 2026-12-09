@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "gembridge": {
+      "url": "https://YOUR-GEMBRIDGE-HOST/mcp"
+    }
+  }
+}
