@@ -1,0 +1,5 @@
+# Merge into Hermes config.yaml (snippet, not a full config)
+mcp_servers:
+  workflow:
+    command: gembridge-companion
+    args: []
