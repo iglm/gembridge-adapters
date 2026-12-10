@@ -1,7 +1,7 @@
 # gembridge-adapters
 
 Configuration adapters for using [gembridge-companion](https://github.com/iglm/gembridge-companion)
-(20 workflow tools) and a GemBridge remote endpoint from different MCP clients.
+(workflow tools; see the companion README for the current count) and a GemBridge remote endpoint from different MCP clients.
 
 **Why one adapters repo instead of one repo per platform?** MCP is already the
 common plug. Claude Code, Cursor, VS Code, OpenCode, Gemini CLI, Kimi Code,
@@ -62,6 +62,14 @@ python3 -m unittest discover -s tests
 
 The validator parses every JSON snippet, rejects secret-looking values and
 real-looking personal endpoints, and checks the documented tool list has
-exactly the 20 current companion tools. Zero dependencies.
+the companion tools covered by these adapters. Zero dependencies.
 
 Spanish guide: [README.es.md](README.es.md). MIT license.
+
+## Start here
+
+1. Read the companion README first: https://github.com/iglm/gembridge-companion
+2. Pick your client under `adapters/`, copy its configuration, and replace only the endpoint placeholder with your own GemBridge URL.
+3. List the tools from the client, then make one harmless read call before any mission.
+
+Configuration only: this repository contains no secrets, tokens, or personal endpoints. Never commit a real pairing code or credential here.
