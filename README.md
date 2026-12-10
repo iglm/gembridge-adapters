@@ -73,3 +73,9 @@ Spanish guide: [README.es.md](README.es.md). MIT license.
 3. List the tools from the client, then make one harmless read call before any mission.
 
 Configuration only: this repository contains no secrets, tokens, or personal endpoints. Never commit a real pairing code or credential here.
+
+## Maintenance status (2026-12-10)
+
+- Eleven client adapters are documented; client UI and plan limits change often, so each adapter keeps its verify-in-your-version note.
+- Validate after every edit: `python3 tools/validate_adapters.py` and `python3 -m unittest discover -s tests`.
+- Companion tool counts live in the companion README, not duplicated here, to avoid stale numbers.
