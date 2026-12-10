@@ -4,7 +4,7 @@ Autor: Lucas Mateo Tabares Franco.
 
 Imagina la finca: la bodega de capítulos es la misma, el fork GemBridge es
 la puerta con llave temporal y el companion es el mayordomo con libreta y
-veinte herramientas. Cambiar de plataforma —Gemini, Claude, Cursor, VS Code,
+las herramientas vigentes del companion (ver su README). Cambiar de plataforma —Gemini, Claude, Cursor, VS Code,
 OpenCode, Kimi, Raquel— es cambiar de trabajador o de agrónomo visitante, no
 cambiar de bodega ni de mayordomo.
 
