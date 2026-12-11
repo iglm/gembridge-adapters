@@ -1,17 +1,32 @@
+<p align="center"><img src="assets/readme-hero.svg" alt="gembridge-adapters — Lucas Mateo Tabares Franco" width="100%"></p>
+
+<p align="center">[![License: MIT](https://img.shields.io/badge/license-MIT-16a34a?style=flat-square)](LICENSE) [![CI](https://github.com/iglm/gembridge-adapters/actions/workflows/ci.yml/badge.svg)](https://github.com/iglm/gembridge-adapters/actions/workflows/ci.yml) [![Python](https://img.shields.io/badge/Python-0f3d24?style=flat-square&logo=python&logoColor=white)](https://github.com/iglm/gembridge-adapters) [![Last commit](https://img.shields.io/github/last-commit/iglm/gembridge-adapters?style=flat-square&color=f59e0b)](https://github.com/iglm/gembridge-adapters/commits) [![Author](https://img.shields.io/badge/author-Lucas%20Mateo%20Tabares%20Franco-7c4a12?style=flat-square)](https://lucasmateo.cloud)</p>
+
+<p align="center"><strong>Español</strong> · <a href="https://lucasmateo.cloud">lucasmateo.cloud</a> · <a href="https://github.com/iglm">Perfil de Lucas Mateo Tabares Franco</a></p>
+
 # gembridge-adapters
 
-Configuration adapters for using [gembridge-companion](https://github.com/iglm/gembridge-companion)
-(workflow tools; see the companion README for the current count) and a GemBridge remote endpoint from different MCP clients.
+Adaptadores de configuración para usar gembridge-companion y un endpoint remoto GemBridge desde distintos clientes MCP, sin duplicar código: lo que cambia entre clientes es el archivo, su clave principal y los nombres de campo.
 
-**Why one adapters repo instead of one repo per platform?** MCP is already the
-common plug. Claude Code, Cursor, VS Code, OpenCode, Gemini CLI, Kimi Code,
-Windsurf and Hermes all speak MCP over stdio (local) or Streamable HTTP +
-OAuth (remote), so none of them needs adapter *code* today. What differs is
-only the configuration file: its location, its top-level key (`mcpServers`
-vs `servers` vs `mcp.servers`), and the field names for a local command vs a
-remote URL. Those snippets churn faster than the companion core, so they live
-here, versioned and validated, keeping the zero-dependency core clean.
-See [DECISION.md](DECISION.md) for the full repo-vs-config evaluation.
+## Arquitectura en una mirada
+
+```mermaid
+flowchart LR
+  A["🧑‍💻 Claude Code"] --> E["🔌 Configuración validada"]
+  B["🖱️ Cursor / VS Code"] --> E
+  C["♊ Gemini CLI"] --> E
+  D["🤖 OpenCode / Hermes"] --> E
+  E --> F["🧩 Companion local"]
+  E --> G["🌐 Endpoint remoto OAuth"]
+```
+
+## Qué incluye
+
+| Vía | Cuándo |
+|---|---|
+| Local `stdio` | El cliente arranca el companion en la misma máquina |
+| Remota HTTPS + OAuth | El cliente conecta a tu endpoint GemBridge |
+| Validación | Snippets versionados y probados, sin tokens reales |
 
 ## Two ways in
 
