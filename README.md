@@ -94,3 +94,66 @@ Configuration only: this repository contains no secrets, tokens, or personal end
 - Eleven client adapters are documented; client UI and plan limits change often, so each adapter keeps its verify-in-your-version note.
 - Validate after every edit: `python3 tools/validate_adapters.py` and `python3 -m unittest discover -s tests`.
 - Companion tool counts live in the companion README, not duplicated here, to avoid stale numbers.
+
+## 🔀 Flujos de trabajo
+
+Estos tres diagramas muestran cómo se conectan los clientes MCP, cómo se
+instala un adaptador paso a paso y cómo se verifica que una configuración
+funciona de verdad, sin secretos en el repositorio.
+
+### 1. Arquitectura
+
+Lo que cambia entre clientes es el archivo de configuración, su clave
+principal y los nombres de campo; el destino es el mismo: el companion
+local por `stdio` o el endpoint remoto GemBridge por HTTPS con OAuth.
+
+```mermaid
+flowchart LR
+  A["🧑‍💻 Claude Code"] --> E["🔌 Adaptador por cliente en adapters"]
+  B["🖱️ Cursor y VS Code"] --> E
+  C["♊ Gemini CLI"] --> E
+  D["🤖 OpenCode, Hermes y clientes web"] --> E
+  E --> F["💻 Vía local stdio: companion en la misma máquina"]
+  E --> G["🌐 Vía remota HTTPS con OAuth y tu propio host"]
+  F --> H["🧩 Herramientas del companion"]
+  G --> H
+  H --> I["📋 Misiones con verificación y evidencia"]
+```
+
+### 2. Flujo de trabajo y uso paso a paso
+
+```mermaid
+flowchart TD
+  A["1. Leer primero el README del companion"] --> B["2. Elegir tu cliente en la carpeta adapters"]
+  B --> C{"¿Vía local o remota?"}
+  C -->|Local| D["3. Instalar el companion y copiar el snippet stdio"]
+  C -->|Remota| E["3. Copiar el snippet y reemplazar solo el marcador de host"]
+  D --> F["4. Listar las herramientas desde el cliente"]
+  E --> F
+  F --> G["5. Hacer una llamada de lectura inofensiva"]
+  G --> H{"¿Respondió un resultado real?"}
+  H -->|No| X["↩️ Revisar archivo, clave principal y versión del cliente"]
+  X --> B
+  H -->|Sí| I["✅ Empezar a trabajar misiones"]
+```
+
+### 3. Verificación y calidad
+
+Una configuración guardada no es prueba: la evidencia es el validador en
+verde, las pruebas pasando y una primera llamada real desde el cliente.
+
+```mermaid
+flowchart TD
+  A["📥 Adaptador nuevo o editado"] --> B["🧪 Ejecutar tools/validate_adapters.py"]
+  B --> C{"¿JSON válido, sin secretos ni endpoints personales?"}
+  C -->|No| X["⛔ Corregir el snippet, nunca pegar un token real"]
+  X --> B
+  C -->|Sí| D["🧪 Ejecutar las pruebas con unittest"]
+  D --> E{"¿La cobertura de herramientas del companion se mantiene?"}
+  E -->|No| X
+  E -->|Sí| F["🔎 Primera prueba en tu versión del cliente"]
+  F --> G{"¿Lista herramientas y responde la lectura?"}
+  G -->|No| Y["↩️ Ajustar y dejar la nota de verificar en tu versión"]
+  Y --> B
+  G -->|Sí| H["✅ Adaptador verificado con evidencia"]
+```
