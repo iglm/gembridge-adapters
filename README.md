@@ -8,6 +8,8 @@
 
 Adaptadores de configuración para usar gembridge-companion y un endpoint remoto GemBridge desde distintos clientes MCP, sin duplicar código: lo que cambia entre clientes es el archivo, su clave principal y los nombres de campo.
 
+**Base, aporte y alcance:** la base es GemBridge (obra de mingzi206-gh, MIT) y su companion de la casa; el aporte de este repo son solo los adaptadores de configuración por cliente MCP, validados sin tokens reales. Ningún adaptador toca producción ni guarda credenciales: cada quien pone su propio endpoint y su clave fuera del repo.
+
 ## Arquitectura en una mirada
 
 ```mermaid
@@ -158,15 +160,6 @@ flowchart TD
   G -->|Sí| H["✅ Adaptador verificado con evidencia"]
 ```
 
+---
 
-## Estado, uso y privacidad (revisión 2026-12-13)
-
-**Qué hace:** Configuration adapters for GemBridge and gembridge-companion across MCP clients (MIT)
-
-**Estado:** activo y en mantenimiento por la casa; revisión de documentación del 2026-12-13.
-
-**Uso:** seguir *Start here* y *Validate*; cada adaptador se prueba antes de conectarlo a un cliente MCP.
-
-**Privacidad:** sin claves, tokens, credenciales ni datos personales u operativos privados en este README; los secretos viven fuera del repositorio, en el almacén seguro.
-
-**Autor:** Lucas Mateo Tabares Franco.
+*Cierre (revisión 2026-12-13): activo y en mantenimiento por la casa. Uso: seguir Start here y Validate; cada adaptador se prueba antes de conectarlo a un cliente MCP. Sin claves, tokens ni datos privados en este README; los secretos viven fuera del repositorio, en el almacén seguro. Autor: Lucas Mateo Tabares Franco.*
